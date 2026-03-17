@@ -31,7 +31,7 @@ fun PerfilScreen(modifier: Modifier = Modifier, navController: NavController) {
             color = Color.White
         )
         Button(
-            onClick = { /*TODO*/ },
+            onClick = { navController.navigate("menu") },
             colors = ButtonDefaults.buttonColors(Color.White),
             modifier = Modifier.align(Alignment.Center)
         ) {

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -44,15 +45,23 @@ class MainActivity : ComponentActivity() {
                                 defaultValue = "Cliente Genérico"
                             })
                         ) {
-                            PerfilScreen(
+                            PedidosScreen(
                                 modifier = Modifier.padding(innerPadding),
                                 navController,
-                                nome!!
+                                it.arguments?.getString("cliente")
                             )
                         }
-                        composable(route = "perfil/{nome}") {
+                        composable(
+                            route = "perfil/{nome}/{idade}",
+                            arguments = listOf(
+                                navArgument("nome") { type = NavType.StringType },
+                                navArgument("idade") { type = NavType.IntType }
+                            )
+                        ) {
                             val nome: String? = it.arguments?.getString("nome", "Usuário Genérico")
-                            PerfilScreen(modifier = Modifier.padding(innerPadding), navController, nome!!)
+                            val idade: Int? = it.arguments?.getInt("idade", 0)
+                            nome!!,
+                            idade!!
                         }
                     }
                 }
